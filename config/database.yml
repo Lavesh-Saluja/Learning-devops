@@ -7,16 +7,14 @@ default: &default
 development:
   <<: *default
   database: url_shortener_development
-  username: postgres
-  password: Ffwjgv8e
+  username: <%= ENV.fetch("DATABASE_USERNAME", "bigbinary") %>
   host: localhost
   port: 5432
 
 test:
   <<: *default
   database: url_shortener_test
-  username: postgres
-  password: Ffwjgv8e
+  username: <%= ENV.fetch("DATABASE_USERNAME", "bigbinary") %>
   host: localhost
   port: 5432
 
